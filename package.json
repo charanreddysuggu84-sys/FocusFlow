@@ -1,0 +1,7 @@
+{
+  "name": "focusflow",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
