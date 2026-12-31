@@ -882,6 +882,7 @@
       body.querySelector('#import-file').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (file) importBackup(file);
+        e.target.value = '';
       });
 
       body.querySelector('#add-subject-form').addEventListener('submit', (e) => {

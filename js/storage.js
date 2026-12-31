@@ -183,7 +183,12 @@
         const key = store.key(i);
         if (key.startsWith(RECOVERY_PREFIX) && store.getItem(key) === raw) return true;
       }
-      store.setItem(`${RECOVERY_PREFIX}${Date.now()}`, raw);
+      const base = `${RECOVERY_PREFIX}${Date.now()}`;
+      let key = base;
+      for (let n = 1; store.getItem(key) !== null; n += 1) {
+        key = `${base}_${n}`;
+      }
+      store.setItem(key, raw);
       return true;
     } catch (_) {
       return false;

@@ -31,3 +31,12 @@ Export a backup from Preferences first. Serve with `python -m http.server 5500`.
 
 ## Also check
 - [ ] Phone width, light theme, completion chime.
+
+## Edge cases & hardening
+- [ ] After migration, `focusflow_state_v1` in DevTools is untouched; moving data between `file://` and `http://localhost:5500` works via JSON Export/Import (since `localStorage` is per-origin).
+- [ ] Set `focusflow_state_v2` `version` to `99` and reload: read-only warning appears and edits do not overwrite `v2`.
+- [ ] Import a Markdown `.md` file or `{}` (rejected cleanly); import a partial `{"tasks":[...]}` JSON and click Cancel (`v2` unchanged); re-selecting the same filename still triggers import.
+- [ ] Completion chime plays when a timer finishes after user interaction on the current page load (note: browsers block Web Audio autoplay after reload until a click/keypress); Mute/Sound On toggle works.
+- [ ] Backward system-clock shift while running clamps remaining time to `totalSeconds`; a session that expires while closed logs once on reload (no duplicate across two open tabs).
+- [ ] Unchecking `"Carry unfinished tasks forward to today"` in Preferences disables rollover; leaving the tab open past midnight runs rollover once automatically.
+- [ ] Navigating away or reloading with an unsaved note draft triggers the `beforeunload` confirmation; removing a subject reassigns its tasks, notes, sessions, and active timer context.

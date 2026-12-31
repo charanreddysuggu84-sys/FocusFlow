@@ -100,7 +100,7 @@
     function runLoop() {
       intervalId = setInterval(() => {
         const diffMs = endTimestamp - Date.now();
-        const nextRemaining = Math.max(0, Math.ceil(diffMs / 1000));
+        const nextRemaining = Math.min(totalSeconds, Math.max(0, Math.ceil(diffMs / 1000)));
         if (nextRemaining !== remainingSeconds) {
           remainingSeconds = nextRemaining;
           notify();
@@ -162,7 +162,13 @@
     function pause() {
       if (!isRunning) return;
       clearLoop();
-      remainingSeconds = Math.max(1, Math.ceil((endTimestamp - Date.now()) / 1000));
+      const diffMs = endTimestamp - Date.now();
+      if (diffMs <= 0) {
+        // Countdown already expired (e.g. between ticks or on wake); complete instead of pausing at 1s.
+        complete();
+        return;
+      }
+      remainingSeconds = Math.min(totalSeconds, Math.max(1, Math.ceil(diffMs / 1000)));
       isRunning = false;
       endTimestamp = null;
       notify();
